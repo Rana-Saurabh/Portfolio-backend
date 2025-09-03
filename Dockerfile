@@ -7,10 +7,10 @@ RUN ./mvnw -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-Copy the fat JAR built in the previous stage. Adjust the name if your JAR filename differs.
+#Copy the fat JAR built in the previous stage. Adjust the name if your JAR filename differs.
 
 COPY --from=build /app/target/portfolio-backend-0.0.1-SNAPSHOT.jar /app/app.jar
-Render sets PORT; Spring Boot reads it automatically if server.port is not hardcoded
+#Render sets PORT; Spring Boot reads it automatically if server.port is not hardcoded
 
 ENV PORT=8080
 EXPOSE 8080
